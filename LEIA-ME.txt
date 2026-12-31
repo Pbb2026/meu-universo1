@@ -1,0 +1,22 @@
+MEU UNIVERSO — aplicativo pessoal
+
+Conteúdo:
+- Confecção: tarefas de produção, ideias e controle simples de entradas/despesas.
+- Vida pessoal: rotina, sonhos e hábitos de autocuidado.
+- Diário pessoal.
+
+COMO USAR AGORA:
+1. Extraia o ZIP.
+2. Abra index.html no navegador do celular ou computador.
+3. Os dados ficam guardados no armazenamento local desse navegador/aparelho.
+
+COMO INSTALAR COMO APP NO ANDROID:
+Para aparecer como aplicativo instalável (PWA), publique os arquivos index.html, manifest.webmanifest e sw.js em um endereço HTTPS.
+Uma opção gratuita é GitHub Pages:
+1. Crie uma conta gratuita no GitHub e um repositório público.
+2. Envie os três arquivos para o repositório.
+3. Em Settings > Pages, escolha Deploy from a branch e a branch main / root.
+4. Abra o endereço HTTPS gerado no Chrome do celular.
+5. Menu ⋮ > Instalar app (ou Adicionar à tela inicial).
+
+Observação: o aplicativo é um protótipo inicial. Os dados ficam no aparelho/navegador e não sincronizam automaticamente entre dispositivos. Faça backup antes de limpar os dados do navegador.

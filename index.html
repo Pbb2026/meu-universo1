@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4b3025">
+<title>Meu Universo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--ink:#402b22;--brown:#4b3025;--sand:#ead8c6;--tan:#c8a98f;--cream:#f6f0e9;--muted:#8c786a;--white:#fffdf9;--line:#e4d8ce}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:22px 18px 18px;background:linear-gradient(135deg,#f8f3ed,#ead8c6)}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:2px}
+h1{font: bold 34px Georgia,serif;margin:25px 0 5px} .sub{color:var(--muted);margin:0}
+main{max-width:760px;margin:auto;padding:16px}
+.quote{background:var(--brown);color:#fff8f0;border-radius:20px;padding:20px;margin:8px 0 18px}
+.quote small{color:#d9c4b2;letter-spacing:2px}.quote p{font:italic 23px Georgia,serif;line-height:1.35;margin:12px 0 0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+nav button,.tab{border:0;border-radius:15px;padding:15px;background:var(--sand);color:var(--ink);font-weight:bold;font-size:15px}
+nav button.active,.tab.active{background:var(--brown);color:#fff8f0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+h2{font: bold 24px Georgia,serif;margin:3px 0 12px}
+h3{font: bold 18px Georgia,serif;margin:0 0 10px}
+p{line-height:1.45}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#efe2d5;border-radius:15px;padding:15px;min-height:105px}
+.tile b{display:block;font: bold 18px Georgia,serif;margin:8px 0}
+button{cursor:pointer}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fffdf9;color:var(--ink);font:inherit;margin:5px 0 10px}
+textarea{min-height:75px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.action{background:var(--brown);color:white;border:0;border-radius:11px;padding:12px 15px;font-weight:bold}
+.secondary{background:var(--sand);color:var(--ink);border:0;border-radius:11px;padding:10px 13px}
+.item{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:12px 0}
+.item input{width:auto;margin:3px 0}.item .desc{flex:1}.done{text-decoration:line-through;color:#9b8d82}
+.pill{display:inline-block;background:#ead8c6;border-radius:30px;padding:5px 9px;font-size:11px;color:#654a3b}
+.hidden{display:none!important}
+footer{text-align:center;color:#9b897c;font-size:11px;padding:25px}
+@media(min-width:600px){header{padding:28px calc((100% - 720px)/2)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span>MEU UNIVERSO</span><span>SEU ESPAÇO · SEU TEMPO</span></div>
+ <h1>Olá, Patrícia.</h1><p class="sub">Organize o que você constrói e cuide de quem você é.</p>
+</header>
+<main>
+ <section class="quote"><small>PENSAMENTO DO DIA</small><p id="thought">“Cuide das suas raízes enquanto seus projetos crescem.”</p></section>
+ <nav><button class="active" data-page="home">⌂ Início</button><button data-page="work">✂ Confecção</button><button data-page="life">♡ Vida pessoal</button><button data-page="notes">✎ Meu diário</button></nav>
+
+ <section id="home" class="page">
+  <h2>Seu espaço, do seu jeito.</h2>
+  <p class="muted">Um lugar para acompanhar seu trabalho, sua rotina e seus sonhos.</p>
+  <div class="grid">
+   <div class="tile" onclick="showPage('work')">✂<b>Confecção</b><span class="muted">Produção, pedidos e finanças</span></div>
+   <div class="tile" onclick="showPage('life')">♡<b>Vida pessoal</b><span class="muted">Rotina, sonhos e autocuidado</span></div>
+  </div>
+  <div class="card"><h3>Próximas tarefas</h3><div id="homeTasks" class="muted">Suas tarefas aparecerão aqui.</div></div>
+  <div class="card"><h3>Um lembrete para você</h3><p>Seus projetos merecem dedicação, e você também merece cuidado.</p></div>
+ </section>
+
+ <section id="work" class="page hidden">
+  <h2>Confecção</h2><p class="muted">Seu espaço de trabalho e crescimento.</p>
+  <div class="grid">
+   <div class="tile">✂<b>Produção</b><span class="muted">Organize o que precisa produzir.</span></div>
+   <div class="tile">▣<b>Pedidos</b><span class="muted">Acompanhe encomendas.</span></div>
+   <div class="tile">R$<b>Financeiro</b><span class="muted">Registre entradas e custos.</span></div>
+   <div class="tile">✧<b>Ideias</b><span class="muted">Guarde modelos e inspirações.</span></div>
+  </div>
+  <div class="card"><h3>Nova tarefa da confecção</h3>
+   <input id="workInput" placeholder="Ex.: Cortar 10 regatas">
+   <div class="row"><input id="workDate" type="date"><button class="action" onclick="addTask('work')">Adicionar</button></div>
+   <div id="workList"></div>
+  </div>
+  <div class="card"><h3>Controle financeiro simples</h3>
+   <div class="row"><select id="moneyType"><option value="in">Entrada</option><option value="out">Despesa</option></select><input id="moneyValue" type="number" min="0" step=".01" placeholder="Valor (R$)"></div>
+   <input id="moneyDesc" placeholder="Descrição (ex.: venda, tecido)">
+   <button class="action" onclick="addMoney()">Registrar</button>
+   <h3 style="margin-top:16px">Saldo registrado: <span id="balance">R$ 0,00</span></h3>
+   <div id="moneyList" class="muted"></div>
+  </div>
+  <div class="card"><h3>Ideias para a confecção</h3><textarea id="workIdeas" placeholder="Anote modelos, tecidos, cores, fornecedores..."></textarea><button class="secondary" onclick="saveText('workIdeas')">Salvar ideias</button></div>
+ </section>
+
+ <section id="life" class="page hidden">
+  <h2>Vida pessoal</h2><p class="muted">Sua rotina também merece espaço e intenção.</p>
+  <div class="card"><h3>Minha rotina</h3><input id="lifeInput" placeholder="Ex.: Caminhar, organizar a casa, ler"><div class="row"><input id="lifeDate" type="date"><button class="action" onclick="addTask('life')">Adicionar</button></div><div id="lifeList"></div></div>
+  <div class="card"><h3>Meus sonhos e objetivos</h3><textarea id="dreams" placeholder="O que você deseja construir? Quais são seus próximos passos?"></textarea><button class="secondary" onclick="saveText('dreams')">Salvar sonhos</button></div>
+  <div class="card"><h3>Meu autocuidado</h3><p class="muted">Pequenos cuidados que quero manter.</p><div id="habits"></div><input id="habitInput" placeholder="Adicionar um hábito"><button class="action" onclick="addHabit()">Adicionar hábito</button></div>
+ </section>
+
+ <section id="notes" class="page hidden">
+  <h2>Meu diário</h2><p class="muted">Um cantinho só seu para pensamentos e lembranças.</p>
+  <div class="card"><textarea id="diary" placeholder="Como foi seu dia? O que está sentindo ou pensando?"></textarea><button class="action" onclick="saveText('diary')">Salvar anotação</button><p class="muted">As informações ficam salvas neste aparelho e navegador.</p></div>
+ </section>
+ <footer>MEU UNIVERSO · feito para acompanhar seus caminhos</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let tasks=JSON.parse(localStorage.tasks||'[]'), money=JSON.parse(localStorage.money||'[]'), habits=JSON.parse(localStorage.habits||'[]');
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(p).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function addTask(type){let input=$(type==='work'?'workInput':'lifeInput'),date=$(type==='work'?'workDate':'lifeDate');if(!input.value.trim())return;tasks.push({id:Date.now(),type,text:input.value.trim(),date:date.value,done:false});localStorage.tasks=JSON.stringify(tasks);input.value='';date.value='';render()}
+function toggleTask(id){let t=tasks.find(x=>x.id===id);t.done=!t.done;localStorage.tasks=JSON.stringify(tasks);render()}
+function deleteTask(id){tasks=tasks.filter(x=>x.id!==id);localStorage.tasks=JSON.stringify(tasks);render()}
+function taskHTML(t){return `<div class="item"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div class="desc ${t.done?'done':''}">${esc(t.text)}<div class="muted">${t.date?new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR'):'Sem data'}</div></div><button class="secondary" onclick="deleteTask(${t.id})">×</button></div>`}
+function addMoney(){let v=Number($('moneyValue').value),d=$('moneyDesc').value.trim();if(!(v>0)||!d)return;money.push({type:$('moneyType').value,value:v,desc:d});localStorage.money=JSON.stringify(money);$('moneyValue').value='';$('moneyDesc').value='';render()}
+function addHabit(){let v=$('habitInput').value.trim();if(!v)return;habits.push({text:v,done:false});localStorage.habits=JSON.stringify(habits);$('habitInput').value='';render()}
+function toggleHabit(i){habits[i].done=!habits[i].done;localStorage.habits=JSON.stringify(habits);render()}
+function saveText(id){localStorage[id]=$(id).value;alert('Salvo neste aparelho!')}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('workList').innerHTML=tasks.filter(t=>t.type==='work').map(taskHTML).join('')||'<p class="muted">Nenhuma tarefa por aqui ainda.</p>';
+ $('lifeList').innerHTML=tasks.filter(t=>t.type==='life').map(taskHTML).join('')||'<p class="muted">Adicione sua primeira tarefa.</p>';
+ $('homeTasks').innerHTML=tasks.filter(t=>!t.done).slice(0,5).map(t=>`<p>• ${esc(t.text)}</p>`).join('')||'Tudo tranquilo por enquanto.';
+ let bal=money.reduce((s,m)=>s+(m.type==='in'?m.value:-m.value),0);
+ $('balance').textContent=bal.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ $('moneyList').innerHTML=money.map(m=>`<p>${m.type==='in'?'＋':'－'} ${esc(m.desc)} · ${m.value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</p>`).join('');
+ $('habits').innerHTML=habits.map((h,i)=>`<div class="item"><input type="checkbox" ${h.done?'checked':''} onchange="toggleHabit(${i})"><span class="${h.done?'done':''}">${esc(h.text)}</span></div>`).join('')||'<p class="muted">Adicione um hábito que deseja cultivar.</p>';
+}
+['workIdeas','dreams','diary'].forEach(id=>$(id).value=localStorage[id]||'');
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
